@@ -59,6 +59,8 @@ Keep what is already right and build the missing factory pillars around it.
    command, so allowlisted network never worked inside bwrap (bridge and seat now share `sandbox.Init`,
    with a regression test). Not yet: no real model run in CI (no API key there), budgets are checked at claim time, not mid-run.
    `scripts/real-run.sh` does one real Claude Code run on a throwaway hub and repo (no push, no PR); `AGENT=fake` runs the same
+
+First real run (Nov 28, cloud box, as root): Claude Code (claude-sonnet-5-5) took the "Add Reverse to strutil" ticket to review in 7 turns for $0.055, with test.unit evidence passing and the event chain intact. It first failed because Claude Code refuses --dangerously-skip-permissions as root; the claude-code default is now a tool allowlist (acceptEdits plus Read, Edit, Write, Glob, Grep and the go toolchain). Open point: a check the agent already ran can come back cached, so a check command should defeat its tool's cache (the script uses go test -count=1).
    wiring with a scripted agent.
 6. **Second adapter.** Done. `hub-seat --adapter codex` runs `codex exec --json` under the same contract
    (sandbox, worktree, commit, checks, usage, run record). The event format was read from Codex's source

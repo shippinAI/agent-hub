@@ -45,10 +45,12 @@ func readSecret(path string) (string, error) {
 	return strings.TrimSpace(string(b)), err
 }
 
-// adapterDefaults: each agent runs headless with its own approvals off, because the seat's sandbox is the
-// boundary (worktree writable, repo .git read-only, egress only to the allowlist).
+// adapterDefaults: each agent runs headless. The seat's sandbox is the boundary (worktree writable, repo .git
+// read-only, egress only to the allowlist). Claude Code also gets a tool allowlist instead of
+// --dangerously-skip-permissions: edits in the worktree and the go toolchain, nothing else. That is least
+// privilege, and it works when the seat runs as root, where Claude Code refuses to skip permissions.
 var adapterDefaults = map[string]struct{ agent, host string }{
-	"claude-code": {"claude -p --output-format stream-json --verbose --dangerously-skip-permissions", "api.anthropic.com"},
+	"claude-code": {"claude -p --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Read,Edit,Write,Glob,Grep,Bash(go:*),Bash(gofmt:*)", "api.anthropic.com"},
 	"codex":       {"codex exec --json --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -", "api.openai.com"},
 }
 

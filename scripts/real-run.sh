@@ -86,7 +86,7 @@ envs=(); for k in ${REAL_RUN_ENV:-ANTHROPIC_API_KEY ANTHROPIC_BASE_URL}; do envs
 
 "$bin/hub-seat" --once --hub "$url" --token-file "$work/secrets/claude-code" --name real-run --repo "$repo" --base master \
   --work-root "$work/wt" --sandbox "${SANDBOX:-unsandboxed}" --timeout 15m --escalate-to jesse \
-  --check 'test.unit=go test ./...' "${envs[@]}" "${agent[@]}"
+  --check 'test.unit=go test -count=1 ./...' "${envs[@]}" "${agent[@]}"
 
 det=$(api "$url/api/v1/tasks/$id")
 echo "--- task #$id"; printf '%s' "$det" | jq '{state: .task.state, evidence: [.evidence[] | {kind, status, summary}], usage: .usage, runs: [.runs[] | {id, status, adapter, model, turns, session_id, transcript_sha256, reason}]}'
