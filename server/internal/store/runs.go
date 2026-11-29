@@ -277,6 +277,47 @@ func (s *Store) Runs(ctx context.Context, taskID int64) ([]Run, error) {
 	return out, rows.Err()
 }
 
+// RunListItem is a run with its task's title and project, for the runs page.
+type RunListItem struct {
+	Run
+	TaskTitle string `json:"task_title"`
+	Project   string `json:"project"`
+}
+
+// RecentRuns lists runs newest first, without transcripts. status and principal narrow it (empty = any);
+// limit is clamped to 1..200.
+func (s *Store) RecentRuns(ctx context.Context, status, principal string, limit int) ([]RunListItem, error) {
+	if limit < 1 || limit > 200 {
+		limit = 50
+	}
+	rows, err := s.DB.Query(ctx, `SELECT `+prefixCols("r.", runCols)+`, t.title, t.project FROM runs r JOIN tasks t ON t.id=r.task_id
+		WHERE ($1='' OR r.status=$1) AND ($2='' OR r.principal_id=$2) ORDER BY r.id DESC LIMIT $3`, status, principal, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []RunListItem{}
+	for rows.Next() {
+		var x RunListItem
+		r := &x.Run
+		if err := rows.Scan(&r.ID, &r.TaskID, &r.Fence, &r.Principal, &r.Seat, &r.Adapter, &r.Model, &r.SessionID, &r.Branch, &r.HeadSHA,
+			&r.Status, &r.Reason, &r.Turns, &r.TranscriptBytes, &r.TranscriptChunks, &r.TranscriptSHA256, &r.Truncated, &r.StartedAt,
+			&r.EndedAt, &r.Lane, &x.TaskTitle, &x.Project); err != nil {
+			return nil, err
+		}
+		out = append(out, x)
+	}
+	return out, rows.Err()
+}
+
+func prefixCols(prefix, cols string) string {
+	parts := strings.Split(cols, ",")
+	for i, c := range parts {
+		parts[i] = prefix + strings.TrimSpace(c)
+	}
+	return strings.Join(parts, ",")
+}
+
 // RunTranscript returns a run and its chunks after afterSeq, up to about 4 MiB per page.
 func (s *Store) RunTranscript(ctx context.Context, runID int64, afterSeq int) (Run, []RunChunk, bool, error) {
 	r, err := scanRun(s.DB.QueryRow(ctx, `SELECT `+runCols+` FROM runs WHERE id=$1`, runID))

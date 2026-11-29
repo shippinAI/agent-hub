@@ -2,11 +2,18 @@
   "name": "agent-hub-ui",
   "private": true,
   "type": "module",
-  "scripts": { "build": "tsc --noEmit && vite build", "dev": "vite" },
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "check:structure": "node scripts/check-structure.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test \"src/features/**/*.test.ts\"",
+    "check": "tsc --noEmit -p . && npm run check:structure && npm test"
+  },
   "dependencies": {
+    "arktype": "2.2.9",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-aria-components": "^1.22.1"
+    "react-aria-components": "^1.22.1",
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.1.0",

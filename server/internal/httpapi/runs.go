@@ -27,6 +27,16 @@ func (s *Server) runRoutes(mux *http.ServeMux) {
 		sc, err := s.St.Scores(r.Context(), f)
 		return map[string]any{"scores": sc, "group_by": f.GroupBy}, err
 	}))
+	mux.HandleFunc("GET /api/v1/runs", s.authed(func(w http.ResponseWriter, r *http.Request, p *store.Principal) (any, error) {
+		q := r.URL.Query()
+		limit, _ := strconv.Atoi(q.Get("limit"))
+		who := q.Get("principal")
+		if who == "me" {
+			who = p.ID
+		}
+		runs, err := s.St.RecentRuns(r.Context(), q.Get("status"), who, limit)
+		return map[string]any{"runs": runs}, err
+	}))
 	runID := func(r *http.Request) (int64, error) {
 		id, err := strconv.ParseInt(r.PathValue("run"), 10, 64)
 		if err != nil {

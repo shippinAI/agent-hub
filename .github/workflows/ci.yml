@@ -74,7 +74,7 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - working-directory: web
-        run: npm ci --no-audit --no-fund && npx tsc --noEmit -p . && npx vite build --outDir "$RUNNER_TEMP/static"
+        run: npm ci --no-audit --no-fund && npm run check && npx vite build --outDir "$RUNNER_TEMP/static"
   lint:
     runs-on: ubuntu-24.04
     timeout-minutes: 5

@@ -78,6 +78,13 @@ func TestRunRecords(t *testing.T) {
 	if len(runs) != 3 || runs[1].(map[string]any)["status"] != "lost" || runs[2].(map[string]any)["status"] != "running" {
 		t.Fatalf("runs after a new start: %v", runs)
 	}
+	list := e.call("jesse", "GET", "/runs?limit=2", nil).Body["runs"].([]any)
+	if len(list) != 2 || num(list[0].(map[string]any)["id"]) <= num(list[1].(map[string]any)["id"]) || list[0].(map[string]any)["task_title"] != "recorded work" {
+		t.Errorf("recent runs: %v", list)
+	}
+	if done := e.call("jesse", "GET", "/runs?status=completed", nil).Body["runs"].([]any); len(done) != 1 {
+		t.Errorf("completed runs: %v", done)
+	}
 	e.call("codex", "POST", "/runs/"+itoa(num(r3.Body["id"]))+"/transcript", map[string]any{"seq": 1, "body": "gap\n"})
 	if fin := e.call("codex", "POST", "/runs/"+itoa(num(r3.Body["id"]))+"/finish", map[string]any{"status": "failed"}); fin.Body["truncated"] != true {
 		t.Errorf("a transcript with a missing chunk must be marked truncated: %v", fin.Body)

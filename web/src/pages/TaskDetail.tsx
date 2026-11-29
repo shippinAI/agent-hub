@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { get } from '../lib/api';
 import { principalName, stateKind, useHub, workflowFor } from '../lib/hub';
 import { ago, clock, setServerNow, useNow } from '../lib/time';
@@ -11,6 +12,8 @@ import { LeaseTimer } from './LeaseTimer';
 import { NoteThread } from './NoteThread';
 import { TaskActions } from './TaskActions';
 import { Priority } from './TaskCard';
+
+const VerificationPanel = lazy(() => import('../features/verification').then((m) => ({ default: m.VerificationPanel })));
 
 type Detail = { task: Task; notes: Note[]; depends_on: number[]; events: HubEvent[]; server_now: string };
 
@@ -40,6 +43,9 @@ export function TaskDetail({ id }: { id: number }) {
           <Card title="Description">
             {t.description ? <p className="prewrap">{t.description}</p> : <p className="muted">No description.</p>}
           </Card>
+          <Suspense fallback={<div className="page-loading" role="status">Loading checks…</div>}>
+            <VerificationPanel taskId={t.id} lanes={wf?.lanes ?? []} />
+          </Suspense>
           <NoteThread task={t} notes={notes} onChanged={d.reload} />
         </div>
         <div className="stack-4 detail-side">

@@ -100,3 +100,13 @@ First real run (Nov 28, cloud box, as root): Claude Code (claude-sonnet-5-5) too
   webhook is installed on the repo, which needs the owner's yes (it is a repo setting).
 - **Release and images.** `release.yml` and `images.yml` still trigger on `main`, so merging to
   `master` does not start release PRs or GHCR pushes. Flip them when a real release is wanted.
+
+## Verification UI (Nov 29)
+
+The hub's UI now shows the proof behind each task: on the task page, the lane's required checks against the evidence
+under the current lease (gate passes or blocks close), acceptance criteria, agent runs, cost and git links. `#/run/{id}`
+shows a run's transcript as readable steps and re-hashes it in the browser against the run record. `#/runs` lists
+recent runs, agent scores by agent, model, seat owner or lane, and whether the audit chain is intact. It is the first
+feature built to the web folder law in `docs/web/patterns.md` (feature folders, arktype schemas at the API boundary,
+`npm run check` in CI). The older pages move to that layout one feature at a time.
+
