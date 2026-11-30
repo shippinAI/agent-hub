@@ -9,6 +9,7 @@ import { Button } from '../ui/Button';
 
 const NAV = [
   { id: 'board', href: 'board', label: 'Board', icon: 'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z' },
+  { id: 'runs', href: 'runs', label: 'Runs', icon: 'M5 12l4 4 10-10M5 5h6M5 19h14' },
   { id: 'machines', href: 'dev/machines', label: 'Machines', icon: 'M4 5h16v10H4zM8 19h8M12 15v4' },
   { id: 'requests', href: 'dev/requests', label: 'Requests', icon: 'M4 4h16v12H5l-1 4z' },
   { id: 'grants', href: 'dev/grants', label: 'Grants', icon: 'M12 2 4 6v6c0 5 8 8 8 8s8-3 8-8V6z' },
@@ -25,6 +26,7 @@ const NAV = [
 
 function activeId(page: string, sub?: string): string {
   if (page === 'task') return 'board';
+  if (page === 'run') return 'runs';
   if (page === 'dev') {
     if (sub === 'guide' || sub === 'guides' || sub === 'guide-updates') return 'guides';
     if (sub === 'gui-sessions' || sub === 'gui-session') return 'gui';

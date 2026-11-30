@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { get, HttpError } from './lib/api';
 import { HubProvider } from './lib/hub';
 import { LiveProvider } from './lib/live';
@@ -26,6 +27,10 @@ import { RoleBindings } from './pages/dev/RoleBindings';
 import { ResumeAlert } from './pages/dev/ResumeAlert';
 import { Policy } from './pages/gate/Policy';
 import { Changes } from './pages/gate/Changes';
+
+// The verification feature (and arktype with it) loads on first use, so the board stays light.
+const RunsPage = lazy(() => import('./features/verification').then((m) => ({ default: m.RunsPage })));
+const RunDetailPage = lazy(() => import('./features/verification').then((m) => ({ default: m.RunDetailPage })));
 
 function devPage(a: string | undefined, b: string | undefined) {
   switch (a) {
@@ -63,6 +68,8 @@ function Routes() {
   const body = (() => {
     switch (page) {
       case 'task': return <TaskDetail id={Number(a)} />;
+      case 'runs': return <RunsPage />;
+      case 'run': return <RunDetailPage runId={Number(a)} />;
       case 'agents': return <Agents />;
       case 'settings': return <Settings tab={a ?? 'policies'} />;
       case 'audit': return <Audit />;
@@ -71,5 +78,9 @@ function Routes() {
       default: return <Board project={a} state={b} />;
     }
   })();
-  return <Shell page={page} sub={page === 'dev' ? (a ?? 'machines') : undefined}><ResumeAlert />{body}</Shell>;
+  return (
+    <Shell page={page} sub={page === 'dev' ? (a ?? 'machines') : undefined}><ResumeAlert />
+      <Suspense fallback={<div className="page-loading" role="status">Loading…</div>}>{body}</Suspense>
+    </Shell>
+  );
 }

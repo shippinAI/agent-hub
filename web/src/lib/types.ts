@@ -16,7 +16,7 @@ export type HubEvent = {
   fence: number | null; request_id: string | null; prev_hash: string; hash: string;
 };
 export type State = { key: string; label: string; kind: string };
-export type Lane = { queue: string; active: string; complete_to: string; release_to: string; distinct_from_previous?: boolean };
+export type Lane = { queue: string; active: string; complete_to: string; release_to: string; distinct_from_previous?: boolean; requires_evidence?: string[] };
 export type Workflow = {
   id: string; name: string; states: State[]; transitions: { from: string; to: string }[]; lanes: Lane[];
   initial_state: string; attention_state: string; version: number;
