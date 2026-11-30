@@ -6,8 +6,8 @@ require (
 	devagotchi/bridge v0.0.0
 	github.com/coder/websocket v1.8.15
 	github.com/google/jsonschema-go v0.4.3
-	github.com/jackc/pgx/v5 v5.12.0
-	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/jackc/pgx/v5 v5.13.0
+	github.com/modelcontextprotocol/go-sdk v1.9.0
 )
 
 require (
