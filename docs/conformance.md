@@ -1,7 +1,7 @@
 # Conformance suite
 
 `server/conformance` is a black-box test of the agent-hub protocol in `docs/spec.md`. It talks to a running hub
-only over REST (`/api/v1`) and MCP (`/mcp`), so any build of the hub (the Go server today, a Rust twin later)
+only over REST (`/api/v1`) and MCP (`/mcp`), so any build of the hub (the Go server here, or the Rust build in the Devagotchi fork)
 must pass it unchanged before it counts as agent-hub.
 
 ## Run it against any hub

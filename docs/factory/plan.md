@@ -19,7 +19,7 @@ Keep what is already right and build the missing factory pillars around it.
 | Seat runtime | new | A dispatcher claims ready tasks for configured seats and runs a headless agent (Claude Code `-p --output-format stream-json`, Codex exec) inside the bridge sandbox on a git worktree; streams the transcript, records usage, attaches evidence, opens the PR, heartbeats the lease. |
 | Run records | new | Per-claim transcript and run metadata (`runs`), OpenTelemetry spans. |
 | Outcome loop | new | Score each run from review verdict and CI result; feed scores into seat routing. |
-| Conformance suite | new | The hubtest protocol tests driven over HTTP/MCP only, so a second implementation (Rust) is measured against the same suite. |
+| Conformance suite | new | The hubtest protocol tests driven over HTTP/MCP only, so the Rust build in the Devagotchi fork is measured against the same suite. |
 
 ## Increments, in order
 
@@ -88,8 +88,8 @@ First real run (Nov 28, cloud box, as root): Claude Code (claude-sonnet-5-5) too
 
 ## Open decisions (parked, the owner decides)
 
-- **Rust and Go.** The code is Go today; this pass stays in Go and keeps every contract (REST, MCP, DB
-  schema) language-neutral so a Rust twin can follow. Which one is primary is open.
+- **Go and Rust (settled).** agent-hub is Go. The Rust version is the Devagotchi fork. Every contract (REST, MCP,
+  DB schema) stays language-neutral so the conformance suite measures both.
 - **Own org.** Moving agent-hub to its own GitHub org needs the owner's yes; nothing here assumes it.
 - **One board or two.** Devagotchi's hub also has a board. Whether agent-hub stays a separate module or
   becomes the board Devagotchi embeds is open.
